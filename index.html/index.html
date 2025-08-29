@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Password Validation</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f5f5f5;
+      padding: 40px;
+      max-width: 500px;
+      margin: auto;
+    }
+
+    h2 {
+      text-align: center;
+      color: #333;
+    }
+
+    form {
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+
+    label {
+      margin-top: 15px;
+      display: block;
+      font-weight: bold;
+    }
+
+    input[type="text"], input[type="email"], input[type="password"] {
+      width: 100%;
+      padding: 10px;
+      margin-top: 5px;
+      margin-bottom: 10px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+
+    .error {
+      color: red;
+      font-size: 14px;
+      margin-top: 5px;
+    }
+
+    .success {
+      color: green;
+      font-weight: bold;
+      margin-top: 5px;
+    }
+
+    button {
+      width: 100%;
+      padding: 10px;
+      background: #007BFF;
+      border: none;
+      color: white;
+      font-size: 16px;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #0056b3;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>Register</h2>
+  <form id="registrationForm">
+    <label for="name">Full Name</label>
+    <input type="text" id="name" required aria-describedby="nameError">
+
+    <div id="nameError" class="error"></div>
+
+    <label for="email">Email</label>
+    <input type="email" id="email" required aria-describedby="emailError">
+
+    <div id="emailError" class="error"></div>
+
+    <label for="password">Password</label>
+    <input type="password" id="password" required aria-describedby="passwordError">
+
+    <div id="passwordError" class="error"></div>
+
+    <label for="confirmPassword">Confirm Password</label>
+    <input type="password" id="confirmPassword" required aria-describedby="confirmPasswordError">
+
+    <div id="confirmPasswordError" class="error"></div>
+
+    <div id="successMessage" class="success"></div>
+
+    <button type="submit">Register</button>
+  </form>
+
+  <script>
+    document.getElementById('registrationForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+
+      const name = document.getElementById('name').value;
+      const email = document.getElementById('email').value;
+      const password = document.getElementById('password').value;
+      const confirmPassword = document.getElementById('confirmPassword').value;
+      const nameErrorDiv = document.getElementById('nameError');
+      const emailErrorDiv = document.getElementById('emailError');
+      const passwordErrorDiv = document.getElementById('passwordError');
+      const confirmPasswordErrorDiv = document.getElementById('confirmPasswordError');
+      const successDiv = document.getElementById('successMessage');
+
+      let errors = false;
+
+      // Clear previous error messages
+      nameErrorDiv.innerHTML = '';
+      emailErrorDiv.innerHTML = '';
+      passwordErrorDiv.innerHTML = '';
+      confirmPasswordErrorDiv.innerHTML = '';
+      successDiv.innerHTML = '';
+
+      // Name Validation
+      if (name.trim() === '') {
+        nameErrorDiv.innerHTML = "Full name is required.";
+        errors = true;
+      }
+
+      // Email Validation
+      const emailPattern = /^[a-zA-Z0-9._-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,6}$/;
+      if (!emailPattern.test(email)) {
+        emailErrorDiv.innerHTML = "Please enter a valid email address.";
+        errors = true;
+      }
+
+      // Password Validation Rules
+      if (password.length < 8) {
+        passwordErrorDiv.innerHTML = "Password must be at least 8 characters.";
+        errors = true;
+      }
+
+      if (password.length > 15) {
+        passwordErrorDiv.innerHTML = "Password must be no more than 15 characters.";
+        errors = true;
+      }
+
+      if (!/[A-Z]/.test(password)) {
+        passwordErrorDiv.innerHTML += "<br>Password must contain at least one uppercase letter.";
+        errors = true;
+      }
+
+      if (!/[a-z]/.test(password)) {
+        passwordErrorDiv.innerHTML += "<br>Password must contain at least one lowercase letter.";
+        errors = true;
+      }
+
+      if (!/[0-9]/.test(password)) {
+        passwordErrorDiv.innerHTML += "<br>Password must contain at least one number.";
+        errors = true;
+      }
+
+      if (!/[@$!%*?&]/.test(password)) {
+        passwordErrorDiv.innerHTML += "<br>Password must contain at least one special character (@$!%*?&).";
+        errors = true;
+      }
+
+      if (password !== confirmPassword) {
+        confirmPasswordErrorDiv.innerHTML = "Passwords do not match.";
+        errors = true;
+      }
+
+      // If no errors, display success
+      if (!errors) {
+        successDiv.innerHTML = "Registration successful!";
+      }
+    });
+
+    // Optional: Dynamically validate fields while typing
+    document.querySelectorAll('input').forEach(input => {
+      input.addEventListener('input', () => {
+        // Clear individual error messages on typing
+        document.getElementById(input.id + 'Error').innerHTML = '';
+      });
+    });
+  </script>
+
+</body>
+</html>
